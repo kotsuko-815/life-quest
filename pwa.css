@@ -1,0 +1,76 @@
+/* ==========================================================
+   PWA / iPhone 向け上書きCSS（style.css の後に読み込む）
+   ========================================================== */
+
+/* 画面の上下左右の安全領域（ノッチ・ダイナミックアイランド・ホームバー） */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* 文字サイズの自動拡大を防止 */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: var(--bg-main); /* オーバースクロール時に白が見えないように */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ダブルタップ拡大の防止（スクロール・タップは通常どおり動作） */
+html, body, button, a, label, summary {
+  touch-action: manipulation;
+}
+
+body {
+  /* 元の余白 (20px 14px 72px) に安全領域を加算 */
+  padding-top: calc(20px + var(--safe-top));
+  padding-right: calc(14px + var(--safe-right));
+  padding-bottom: calc(72px + var(--safe-bottom));
+  padding-left: calc(14px + var(--safe-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+/* トースト通知：ノッチの下に表示 */
+.toast-banner {
+  top: calc(16px + var(--safe-top));
+  max-width: calc(100vw - 24px - var(--safe-left) - var(--safe-right));
+}
+
+/* フォーム：iOS は font-size が 16px 未満の入力欄にフォーカスすると自動ズームするため 16px に固定 */
+input,
+select,
+textarea,
+.input-control,
+.select-control,
+.textarea-control {
+  font-size: 16px;
+}
+
+/* iOS 標準の入力欄の見た目（角丸の二重化など）をリセット */
+.input-control,
+.select-control,
+.textarea-control {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: var(--radius-sm);
+}
+
+.select-control {
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-sub) 50%),
+                    linear-gradient(135deg, var(--ink-sub) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 30px;
+}
+
+/* ボタン類は長押しで文字選択・コールアウトが出ないように */
+button {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

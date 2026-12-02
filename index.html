@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <!-- viewport-fit=cover: ノッチ/ホームバー領域まで描画し、env(safe-area-inset-*) で余白を確保 -->
+  <!-- maximum-scale=1 / user-scalable=no: 意図しないズーム防止 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>LIFE QUEST - YOUR LIFE IS YOUR ADVENTURE.</title>
+  <meta name="description" content="LIFE QUEST - YOUR LIFE IS YOUR ADVENTURE." />
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#182438" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- iOS (ホーム画面追加用) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LIFE QUEST" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/pwa.css" />
+</head>
+<body>
+  <!-- 洗練された背景RPGイラスト（四隅・左右端に配置・白とゴールドの繊細な線画主体） -->
+  <div class="bg-monster-layer" aria-hidden="true">
+    <!-- 左上：蒼白スライム（洗練シルエット） -->
+    <svg class="bg-monster bg-m-tl" viewBox="0 0 150 140" fill="none">
+      <path d="M22 98 C22 50, 48 28, 75 28 C102 28, 128 50, 128 98 C128 114, 104 120, 75 120 C46 120, 22 114, 22 98 Z" fill="#F4EBD9" fill-opacity="0.75" stroke="#FFFDF7" stroke-width="2" />
+      <ellipse cx="52" cy="52" rx="9" ry="4.2" transform="rotate(-18 52 52)" fill="#FFFDF7" />
+      <circle cx="59" cy="79" r="5" fill="#182438" />
+      <circle cx="91" cy="79" r="5" fill="#182438" />
+      <path d="M68 92 Q 75 97 82 92" stroke="#182438" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="118" cy="34" r="3" fill="#D6AF63" />
+    </svg>
+
+    <!-- 右上：白翼のワイバーン／ミニドラゴン -->
+    <svg class="bg-monster bg-m-tr" viewBox="0 0 160 145" fill="none">
+      <path d="M52 60 Q 22 30 14 54 Q 26 64 16 78 L 48 72 Z" fill="#FFFDF7" fill-opacity="0.75" stroke="#D6AF63" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M108 60 Q 138 30 146 54 Q 134 64 144 78 L 112 72 Z" fill="#FFFDF7" fill-opacity="0.75" stroke="#D6AF63" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M65 42 L58 20 L72 36 Z" fill="#F4EBD9" stroke="#D6AF63" stroke-width="1.5" />
+      <path d="M95 42 L102 20 L88 36 Z" fill="#F4EBD9" stroke="#D6AF63" stroke-width="1.5" />
+      <ellipse cx="80" cy="68" rx="24" ry="22" fill="#FFFDF7" fill-opacity="0.85" stroke="#D6AF63" stroke-width="2" />
+      <circle cx="71" cy="65" r="4" fill="#182438" />
+      <circle cx="89" cy="65" r="4" fill="#182438" />
+      <path d="M74 78 Q 80 82 86 78" stroke="#182438" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
+
+    <!-- 左中：星冠の魔法獣 -->
+    <svg class="bg-monster bg-m-ml" viewBox="0 0 145 135" fill="none">
+      <path d="M44 42 L34 18 L56 34 Z" fill="#FFFDF7" stroke="#D6AF63" stroke-width="1.6" />
+      <path d="M101 42 L111 18 L89 34 Z" fill="#FFFDF7" stroke="#D6AF63" stroke-width="1.6" />
+      <circle cx="72.5" cy="72" r="35" fill="#F4EBD9" fill-opacity="0.75" stroke="#FFFDF7" stroke-width="2" />
+      <circle cx="72.5" cy="66" r="12" fill="#FFFDF7" stroke="#182438" stroke-width="2" />
+      <circle cx="72.5" cy="66" r="5.5" fill="#182438" />
+      <path d="M57 90 Q 72.5 98 88 90" stroke="#182438" stroke-width="2.4" stroke-linecap="round" />
+    </svg>
+
+    <!-- 右中：光の精霊ウィスプ -->
+    <svg class="bg-monster bg-m-mr" viewBox="0 0 145 140" fill="none">
+      <circle cx="72" cy="78" r="34" stroke="#D6AF63" stroke-width="1.4" stroke-dasharray="5 5" />
+      <path d="M72 24 C92 44, 102 64, 102 82 C102 100, 88 112, 72 112 C56 112, 42 100, 42 82 C42 66, 52 52, 60 44 C59 54, 64 57, 68 53 C71 45, 71 34, 72 24 Z" fill="#FFFDF7" fill-opacity="0.85" stroke="#D6AF63" stroke-width="1.8" />
+      <circle cx="62" cy="80" r="4" fill="#182438" />
+      <circle cx="82" cy="80" r="4" fill="#182438" />
+    </svg>
+
+    <!-- 左下：聖域の甲羅獣 -->
+    <svg class="bg-monster bg-m-bl" viewBox="0 0 155 140" fill="none">
+      <path d="M32 92 C32 54, 54 34, 78 34 C102 34, 124 54, 124 92 Z" fill="#FFFDF7" fill-opacity="0.8" stroke="#D6AF63" stroke-width="2" />
+      <path d="M56 58 L78 46 L100 58 L90 78 L66 78 Z" stroke="#D6AF63" stroke-width="2" />
+      <ellipse cx="45" cy="98" rx="11" ry="7" fill="#F4EBD9" stroke="#FFFDF7" stroke-width="1.5" />
+      <ellipse cx="111" cy="98" rx="11" ry="7" fill="#F4EBD9" stroke="#FFFDF7" stroke-width="1.5" />
+    </svg>
+
+    <!-- 右下：古の宝箱ミミック -->
+    <svg class="bg-monster bg-m-br" viewBox="0 0 155 140" fill="none">
+      <rect x="34" y="40" width="87" height="24" rx="7" fill="#FFFDF7" fill-opacity="0.85" stroke="#D6AF63" stroke-width="2" />
+      <rect x="38" y="66" width="79" height="40" rx="6" fill="#F4EBD9" fill-opacity="0.8" stroke="#D6AF63" stroke-width="2" />
+      <circle cx="64" cy="84" r="3.6" fill="#182438" />
+      <circle cx="92" cy="84" r="3.6" fill="#182438" />
+      <path d="M72 94 Q 78 98 84 94" stroke="#182438" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <main class="page-container">
+    <!-- 1. ADVENTURER STATUS -->
+    <section class="status-screen" aria-label="冒険者ステータス">
+      <svg class="status-corner-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M60 12 L100 30 L94 76 C90 98 74 110 60 116 C46 110 30 98 26 76 L20 30 Z" stroke="#D6AF63" stroke-width="2.2" />
+        <path d="M60 32 L70 54 L94 58 L76 74 L81 98 L60 86 L39 98 L44 74 L26 58 L50 54 Z" stroke="#FFFDF7" stroke-width="1.6" />
+      </svg>
+
+      <div class="brand-bar">
+        <div>
+          <h1 class="brand-logo">LIFE QUEST</h1>
+          <p class="brand-tagline">YOUR LIFE IS YOUR ADVENTURE.</p>
+        </div>
+        <div id="todayDatePill" class="date-pill"></div>
+      </div>
+
+      <div class="status-layout">
+        <div class="character-panel">
+          <div id="characterStage" class="character-stage" aria-label="優美な女性冒険者と翼のある精霊">
+            <!-- 主人公：女性で強く優美な冒険者 -->
+            <svg class="hero-svg" viewBox="0 0 84 94" fill="none" aria-hidden="true">
+              <!-- 後ろになびく長い髪と深紅・紺の優美なマント -->
+              <path d="M24 34 Q 14 58 18 82 L 32 78 L 52 78 L 66 82 Q 70 58 60 34 Z" fill="#3B598A" stroke="#202B3B" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M27 32 Q 19 52 24 72" stroke="#D6AF63" stroke-width="2" stroke-linecap="round" fill="none" />
+              <path d="M57 32 Q 65 52 60 72" stroke="#D6AF63" stroke-width="2" stroke-linecap="round" fill="none" />
+
+              <!-- 細身の剣（レイピア風） -->
+              <line x1="67" y1="18" x2="67" y2="74" stroke="#FFFDF7" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="67" y1="18" x2="67" y2="74" stroke="#202B3B" stroke-width="1.1" stroke-linecap="round" />
+              <path d="M61 60 Q 67 56 73 60" stroke="#D6AF63" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+              <!-- 優美な胸当て・チュニック・ゴールド装飾 -->
+              <path d="M28 79 L31 51 Q 42 47 53 51 L56 79 Z" fill="#FFFDF7" stroke="#202B3B" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M31 51 L42 62 L53 51" stroke="#D6AF63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M30 68 L54 68" stroke="#D6AF63" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="42" cy="68" r="3" fill="#D6AF63" stroke="#202B3B" stroke-width="1.2" />
+
+              <!-- 凛とした女性冒険者の顔・瞳・ティアラ風サークレット -->
+              <circle cx="42" cy="36" r="12.5" fill="#FDE8CE" stroke="#202B3B" stroke-width="1.9" />
+              <path d="M30 33 Q 36 27 42 32 Q 48 27 54 33 L 53 26 L 31 26 Z" fill="#3A2A22" />
+              <!-- 優美な瞳・まつ毛 -->
+              <ellipse cx="37.5" cy="37" rx="2.1" ry="2.8" fill="#202B3B" />
+              <ellipse cx="46.5" cy="37" rx="2.1" ry="2.8" fill="#202B3B" />
+              <line x1="34.5" y1="35" x2="36" y2="35.5" stroke="#202B3B" stroke-width="1.4" stroke-linecap="round" />
+              <line x1="49.5" y1="35" x2="48" y2="35.5" stroke="#202B3B" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="38.2" cy="36" r="0.9" fill="#FFFDF7" />
+              <circle cx="47.2" cy="36" r="0.9" fill="#FFFDF7" />
+              <!-- 穏やかで強い口元 -->
+              <path d="M39.5 43 Q 42 45 44.5 43" stroke="#9C4B4B" stroke-width="1.7" stroke-linecap="round" fill="none" />
+              <!-- ゴールドサークレットと宝石 -->
+              <path d="M30 29 Q 42 23 54 29" stroke="#D6AF63" stroke-width="2.4" stroke-linecap="round" fill="none" />
+              <polygon points="42,21 45,25 42,28 39,25" fill="#D6AF63" stroke="#202B3B" stroke-width="1" />
+            </svg>
+
+            <!-- 相棒：翼のある精霊 -->
+            <svg class="companion-svg" viewBox="0 0 48 44" fill="none" aria-hidden="true">
+              <!-- 小さな光の輪 -->
+              <ellipse cx="25" cy="10" rx="7" ry="2.2" stroke="#D6AF63" stroke-width="1.4" />
+              <!-- 左右の繊細な精霊の翼 -->
+              <path d="M18 22 C8 12, 3 16, 8 24 C11 28, 15 27, 18 25 Z" fill="#FFFDF7" fill-opacity="0.9" stroke="#D6AF63" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M32 22 C42 12, 47 16, 42 24 C39 28, 35 27, 32 25 Z" fill="#FFFDF7" fill-opacity="0.9" stroke="#D6AF63" stroke-width="1.4" stroke-linejoin="round" />
+              <!-- 精霊の体 -->
+              <path d="M17 28 C17 18, 21 14, 25 14 C29 14, 33 18, 33 28 C32 34, 28 37, 25 38 C22 37, 18 34, 17 28 Z" fill="#FFFDF7" stroke="#182438" stroke-width="1.6" />
+              <!-- 表情 -->
+              <circle cx="22" cy="24" r="1.8" fill="#182438" />
+              <circle cx="28" cy="24" r="1.8" fill="#182438" />
+              <path d="M23.5 28 Q 25 29.8 26.5 28" stroke="#182438" stroke-width="1.4" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+
+          <div class="player-name-wrap">
+            <label for="playerNameInput" class="player-name-label">冒険者名</label>
+            <input id="playerNameInput" class="player-name-input" type="text" maxlength="20" value="旅人" />
+          </div>
+        </div>
+
+        <div class="stats-panel">
+          <div class="level-exp-top">
+            <div class="level-display">
+              <span class="level-label">LV.</span>
+              <span id="levelNum" class="level-num">1</span>
+            </div>
+            <div id="expSummary" class="exp-summary">累計 EXP: 0</div>
+          </div>
+
+          <div class="exp-gauge-wrap">
+            <div class="exp-gauge-track">
+              <div id="expGaugeFill" class="exp-gauge-fill"></div>
+            </div>
+            <div class="exp-gauge-meta">
+              <span id="expCurrentText">0 / 100 EXP</span>
+              <span id="expNextText">次のレベルまで 100 EXP</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-title">累計クリア数</span>
+              <span id="clearedQuestCount" class="metric-value">0</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-title">現在進行中のToDo</span>
+              <span id="activeQuestCount" class="metric-value">0</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-title">WISH LIST登録数</span>
+              <span id="wishCount" class="metric-value">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="levelupBanner" class="levelup-banner hidden" role="alert">
+        LEVEL UP! 新たな冒険の境地へ到達しました！
+      </div>
+    </section>
+
+    <!-- 2. QUEST BOARD（通常ToDo） -->
+    <section class="parchment-card" aria-label="クエストボード">
+      <svg class="card-edge-monster" viewBox="0 0 120 110" fill="none" aria-hidden="true">
+        <path d="M20 82 C20 44, 40 26, 60 26 C80 26, 100 44, 100 82 C100 95, 82 100, 60 100 C38 100, 20 95, 20 82 Z" fill="#FFFDF7" stroke="#C6B58F" stroke-width="1.8" />
+        <circle cx="48" cy="65" r="4" fill="#202B3B" />
+        <circle cx="72" cy="65" r="4" fill="#202B3B" />
+      </svg>
+
+      <div class="section-banner">
+        <div class="section-title-group">
+          <span class="section-sigil" aria-hidden="true">⚔</span>
+          <div>
+            <h2 class="section-heading">QUEST BOARD</h2>
+            <p class="section-subtitle">通常ToDo（達成: +20 EXP ／ 重要ToDo達成: +35 EXP）</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="questForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field-group full-span">
+            <label for="questTitleInput" class="field-label">クエスト名<span class="req-mark">*</span></label>
+            <input id="questTitleInput" class="input-control" type="text" placeholder="例：英単語を30個覚える、住民票を取得する" required />
+          </div>
+
+          <div class="field-group">
+            <label for="questCategorySelect" class="field-label">カテゴリー<span class="req-mark">*</span></label>
+            <select id="questCategorySelect" class="select-control" required>
+              <option value="STUDY">📘 STUDY（勉強・資格・学習）</option>
+              <option value="LIFE">🏠 LIFE（手続き・日常生活）</option>
+              <option value="SHOPPING">🛍️ SHOPPING（買い物・おまかせ）</option>
+              <option value="GROWTH">🌱 GROWTH（習慣・自分磨き・健康）</option>
+              <option value="HOBBY">🎲 HOBBY（趣味・娯楽・やりたいこと）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="questPrioritySelect" class="field-label">優先度</label>
+            <select id="questPrioritySelect" class="select-control">
+              <option value="HIGH">HIGH（最優先）</option>
+              <option value="NORMAL" selected>NORMAL（通常）</option>
+              <option value="LOW">LOW（低優先）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="questDueInput" class="field-label">期限（任意）</label>
+            <input id="questDueInput" class="input-control" type="date" />
+          </div>
+
+          <div class="field-group">
+            <label for="questMemoInput" class="field-label">メモ（任意）</label>
+            <input id="questMemoInput" class="input-control" type="text" placeholder="補足やメモを入力" />
+          </div>
+        </div>
+
+        <div class="form-options-row">
+          <label class="important-check-label">
+            <input id="questImportantInput" type="checkbox" />
+            <span>★ 重要クエスト（達成時 +35 EXP）</span>
+          </label>
+          <button type="submit" class="btn-gold">＋ クエストを追加</button>
+        </div>
+      </form>
+
+      <div class="board-controls">
+        <div id="categoryFilterPills" class="filter-pills" role="group" aria-label="カテゴリー絞り込み">
+          <button type="button" class="filter-pill is-active" data-cat="ALL">すべて</button>
+          <button type="button" class="filter-pill" data-cat="STUDY">📘 STUDY</button>
+          <button type="button" class="filter-pill" data-cat="LIFE">🏠 LIFE</button>
+          <button type="button" class="filter-pill" data-cat="SHOPPING">🛍️ SHOPPING</button>
+          <button type="button" class="filter-pill" data-cat="GROWTH">🌱 GROWTH</button>
+          <button type="button" class="filter-pill" data-cat="HOBBY">🎲 HOBBY</button>
+        </div>
+
+        <div class="sort-group">
+          <span class="sort-label">並び替え：</span>
+          <button type="button" class="btn-soft sort-btn is-active" data-sort="MANUAL">通常順</button>
+          <button type="button" class="btn-soft sort-btn" data-sort="PRIORITY">優先度順</button>
+          <button type="button" class="btn-soft sort-btn" data-sort="DUE">期限順</button>
+        </div>
+      </div>
+
+      <ul id="activeQuestList" class="quest-list"></ul>
+      <p id="activeEmptyHint" class="empty-hint">現在進行中のクエストはありません。上のフォームから新しいクエストを追加しましょう。</p>
+    </section>
+
+    <!-- 3. CLEAR QUEST（完了済み） -->
+    <section class="parchment-card clear-quest-card" aria-label="クリア済みクエスト">
+      <svg class="card-edge-monster" viewBox="0 0 120 110" fill="none" aria-hidden="true">
+        <circle cx="60" cy="58" r="30" fill="#FFFDF7" stroke="#8EB898" stroke-width="1.8" />
+        <circle cx="60" cy="54" r="9" fill="#F4EBD9" stroke="#244A31" stroke-width="1.8" />
+        <circle cx="60" cy="54" r="4" fill="#244A31" />
+      </svg>
+
+      <div class="section-banner">
+        <div class="section-title-group">
+          <span class="section-sigil" aria-hidden="true">✔</span>
+          <div>
+            <h2 class="section-heading">CLEAR QUEST</h2>
+            <p class="section-subtitle">達成した通常ToDoの記録</p>
+          </div>
+        </div>
+        <button id="clearCompletedBtn" type="button" class="btn-danger-soft">完了履歴をまとめて整理</button>
+      </div>
+
+      <ul id="clearedQuestList" class="quest-list"></ul>
+      <p id="clearedEmptyHint" class="empty-hint">まだ達成済みのクエストはありません。</p>
+    </section>
+
+    <!-- 4. WEEKLY QUEST（週間クエスト） -->
+    <section class="parchment-card" aria-label="ウィークリークエスト">
+      <svg class="card-edge-monster" viewBox="0 0 120 110" fill="none" aria-hidden="true">
+        <path d="M30 54 C30 32, 45 22, 60 22 C75 22, 90 32, 90 54 V88 L76 80 L60 90 L44 80 L30 88 Z" fill="#FFFDF7" stroke="#C6B58F" stroke-width="1.8" />
+        <circle cx="50" cy="50" r="4" fill="#202B3B" />
+        <circle cx="70" cy="50" r="4" fill="#202B3B" />
+      </svg>
+
+      <div class="section-banner">
+        <div class="section-title-group">
+          <span class="section-sigil" aria-hidden="true">◈</span>
+          <div>
+            <h2 class="section-heading">WEEKLY QUEST</h2>
+            <p class="section-subtitle">週間クエスト（達成: +25 EXP ／ 未完了は翌週へ持ち越し・日本時間基準）</p>
+          </div>
+        </div>
+        <span id="weeklyProgressPill" class="weekly-progress-pill">0 / 0 達成</span>
+      </div>
+
+      <form id="weeklyForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field-group full-span">
+            <label for="weeklyTitleInput" class="field-label">今週のクエスト名<span class="req-mark">*</span></label>
+            <input id="weeklyTitleInput" class="input-control" type="text" placeholder="今週の目標を入力（未完了タスクは翌週にも残ります）" required />
+          </div>
+        </div>
+        <div class="form-options-row">
+          <span id="weekPeriodLabel" class="sort-label"></span>
+          <button type="submit" class="btn-gold">＋ 週間クエストを追加</button>
+        </div>
+      </form>
+
+      <ul id="weeklyQuestList" class="quest-list"></ul>
+      <p id="weeklyEmptyHint" class="empty-hint">週間クエストはまだ登録されていません。今週取り組みたい目標を追加しましょう。</p>
+    </section>
+
+    <!-- 5. WISH LIST（独立した欲しいものリスト） -->
+    <section class="parchment-card" aria-label="ウィッシュリスト">
+      <svg class="card-edge-monster" viewBox="0 0 120 110" fill="none" aria-hidden="true">
+        <rect x="26" y="34" width="68" height="18" rx="6" fill="#FFFDF7" stroke="#C6B58F" stroke-width="1.8" />
+        <rect x="30" y="54" width="60" height="32" rx="5" fill="#F4EBD9" stroke="#C6B58F" stroke-width="1.8" />
+        <circle cx="49" cy="69" r="3.2" fill="#202B3B" />
+        <circle cx="71" cy="69" r="3.2" fill="#202B3B" />
+      </svg>
+
+      <div class="section-banner">
+        <div class="section-title-group">
+          <span class="section-sigil" aria-hidden="true">👑</span>
+          <div>
+            <h2 class="section-heading">WISH LIST</h2>
+            <p class="section-subtitle">宝物コレクション（いつか欲しいもの・行きたい場所・叶えたい夢）</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="wishForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="wishTitleInput" class="field-label">アイテム名・願いごと<span class="req-mark">*</span></label>
+            <input id="wishTitleInput" class="input-control" type="text" placeholder="例：上質な万年筆、北海道の温泉旅" required />
+          </div>
+
+          <div class="field-group">
+            <label for="wishPriceInput" class="field-label">価格・予算（任意）</label>
+            <input id="wishPriceInput" class="input-control" type="text" placeholder="例：約15,000円" />
+          </div>
+
+          <div class="field-group">
+            <label for="wishCategorySelect" class="field-label">カテゴリー</label>
+            <select id="wishCategorySelect" class="select-control">
+              <option value="HOBBY">🎲 HOBBY</option>
+              <option value="SHOPPING">🛍️ SHOPPING</option>
+              <option value="LIFE">🏠 LIFE</option>
+              <option value="GROWTH">🌱 GROWTH</option>
+              <option value="STUDY">📘 STUDY</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="wishPrioritySelect" class="field-label">優先度</label>
+            <select id="wishPrioritySelect" class="select-control">
+              <option value="HIGH">HIGH（最優先）</option>
+              <option value="NORMAL" selected>NORMAL（通常）</option>
+              <option value="LOW">LOW（低優先）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="wishStatusSelect" class="field-label">ステータス</label>
+            <select id="wishStatusSelect" class="select-control">
+              <option value="WISH">✨ WISH（いつか欲しい）</option>
+              <option value="CONSIDERING">🔍 CONSIDERING（検討中）</option>
+              <option value="PLANNING">🗺️ PLANNING（計画中）</option>
+              <option value="GET">👑 GET!（購入済み・達成済み）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="wishImageUrlInput" class="field-label">画像URL（任意）</label>
+            <input id="wishImageUrlInput" class="input-control" type="url" placeholder="https://... （または下のファイル選択）" />
+          </div>
+
+          <div class="field-group">
+            <label for="wishImageFileInput" class="field-label">端末から画像を選択（任意・自動軽量化）</label>
+            <input id="wishImageFileInput" class="input-control" type="file" accept="image/*" />
+          </div>
+
+          <div class="field-group">
+            <label for="wishMemoInput" class="field-label">メモ（任意）</label>
+            <input id="wishMemoInput" class="input-control" type="text" placeholder="理由や時期のメモなど" />
+          </div>
+        </div>
+
+        <div class="form-options-row">
+          <span id="wishImagePreviewNote" class="sort-label">画像未設定時はファンタジー風プレースホルダーを表示</span>
+          <button type="submit" class="btn-gold">＋ 宝物リストに追加</button>
+        </div>
+      </form>
+
+      <div class="board-controls">
+        <div id="wishStatusFilterPills" class="filter-pills" role="group" aria-label="ステータス絞り込み">
+          <button type="button" class="filter-pill is-active" data-wstatus="ALL">すべて</button>
+          <button type="button" class="filter-pill" data-wstatus="WISH">✨ WISH</button>
+          <button type="button" class="filter-pill" data-wstatus="CONSIDERING">🔍 CONSIDERING</button>
+          <button type="button" class="filter-pill" data-wstatus="PLANNING">🗺️ PLANNING</button>
+          <button type="button" class="filter-pill" data-wstatus="GET">👑 GET!</button>
+        </div>
+
+        <div class="sort-group">
+          <span class="sort-label">並び替え：</span>
+          <button type="button" class="btn-soft wsort-btn is-active" data-wsort="MANUAL">登録順</button>
+          <button type="button" class="btn-soft wsort-btn" data-wsort="PRIORITY">優先度順</button>
+          <button type="button" class="btn-soft wsort-btn" data-wsort="STATUS">ステータス順</button>
+        </div>
+      </div>
+
+      <div id="wishGrid" class="wish-grid"></div>
+      <p id="wishEmptyHint" class="empty-hint">WISH LISTはまだ空です。いつか叶えたい宝物や願いごとを登録しましょう。</p>
+    </section>
+
+    <!-- データ管理フッター -->
+    <footer class="data-utility-card">
+      <p class="data-utility-text">データは localStorage に自動保存されます（JSONバックアップ・初期化対応）。</p>
+      <div class="data-utility-actions">
+        <button id="exportJsonBtn" type="button" class="btn-soft">JSON書き出し</button>
+        <label class="btn-soft" style="cursor:pointer;">
+          JSON読み込み
+          <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button id="resetAllBtn" type="button" class="btn-danger-soft">データ初期化</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+  <script src="/pwa.js"></script>
+</body>
+</html>
